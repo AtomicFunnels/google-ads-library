@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>Strategy Session Ad</title>
+<link rel="stylesheet" href="../shared.css">
+<style>
+  body { display: flex; align-items: center; justify-content: center; min-height: 100vh; background: #000; }
+  /* Glow pad behind photo focal area where the offer copy meets the photo */
+  .offer-glow {
+    position: absolute;
+    background: radial-gradient(circle, rgba(139,92,246,0.30) 0%, rgba(34,211,238,0.20) 40%, transparent 70%);
+    pointer-events: none;
+  }
+</style>
+</head><body>
+<script src="../data.js?v=5"></script>
+<script>
+(function() {
+  const q = new URLSearchParams(location.search);
+  const headshot = q.get('headshot') || HEADSHOTS[1].f;
+  const ratio = q.get('ratio') || '1.91:1';
+  const variant = parseInt(q.get('v') || 0) % 3;
+
+  // ALL variants push to the strategy session offer (no ebook/PDF imagery anywhere)
+  const offers = [
+    {
+      eyebrow: 'Free strategy session',
+      title: 'Free High-Ticket Funnel Strategy Session',
+      sub: '30-minute call with our top-1% team · custom plan of attack'
+    },
+    {
+      eyebrow: 'Book a strategy call',
+      title: 'Free High-Ticket Funnel Strategy Session',
+      sub: 'For coaches & consultants doing $30K+/mo · application required'
+    },
+    {
+      eyebrow: 'Apply now',
+      title: 'Free High-Ticket Funnel Strategy Session',
+      sub: 'Built by the #1 rated funnel agency of 18M+ accounts'
+    }
+  ];
+  const o = offers[variant];
+
+  const ratioDims = {
+    '1.91:1':    { c: 'ad-1200x628' },
+    '1:1':       { c: 'ad-600x600' },
+    '4:5':       { c: 'ad-960x1200' },
+    '9:16':      { c: 'ad-1080x1920' },
+    '1200x1200': { c: 'ad-1200x1200' }
+  };
+  const dim = ratioDims[ratio] || ratioDims['1.91:1'];
+
+  let html;
+  if (ratio === '1.91:1') {
+    html = `
+      <div class="ad ${dim.c}" data-ratio="${ratio}">
+        <div class="split-h">
+          <div class="panel">
+            <div class="brand-strip" style="position:absolute; top:40px; left:48px;">
+              <div class="logo-mark"></div>
+              <span class="brand-name">Atomic Funnels</span>
+              <span class="brand-divider"></span>
+              <span class="service-tag">${o.eyebrow}</span>
+            </div>
+            <div style="position:absolute; left:48px; right:32px; top:50%; transform:translateY(-50%);">
+              <span class="eyebrow" style="font-size:22px;">For coaches & consultants</span>
+              <div style="margin-top:18px; font-family:'Inter Tight'; font-weight:900; font-size:54px; line-height:1.05; letter-spacing:-0.025em; color:#fff;">${o.title}</div>
+              <span class="accent-rule" style="margin-top:24px;"></span>
+              <div class="tagline" style="margin-top:18px; font-size:26px; color:#C8D0E8; font-weight:600;">${o.sub}</div>
+            </div>
+          </div>
+          <div class="photo" style="position:relative;">
+            <img class="headshot" src="../headshots/${headshot}" alt="" style="object-position: 50% 8%;">
+            <!-- Soft brand-gradient glow over the photo, no PDF mockup -->
+            <div class="offer-glow" style="right:-100px; top:50%; width:520px; height:520px; transform:translateY(-50%);"></div>
+          </div>
+        </div>
+        <div class="rail-v" style="left:50%; transform:translateX(-1px);"></div>
+        <div class="grain"></div>
+      </div>`;
+  } else if (ratio === '1:1' || ratio === '1200x1200') {
+    const isLg = ratio === '1200x1200';
+    const pad = isLg ? '48px' : '28px';
+    const hlSz = isLg ? '56px' : '30px';
+    const subSz = isLg ? '32px' : '22px';
+    const ebSz = isLg ? '22px' : '17px';
+    html = `
+      <div class="ad ${dim.c}" data-ratio="${ratio}">
+        <div class="split-v skew-bottom">
+          <div class="photo" style="position:relative;">
+            <img class="headshot" src="../headshots/${headshot}" alt="" style="object-position: center 8%;">
+            <div class="brand-strip" style="position:absolute; z-index:10; top:${isLg?'36':'20'}px; left:${pad};">
+              <div class="logo-mark"></div>
+              <span class="brand-name" style="font-size:${isLg?'22':'14'}px;">Atomic Funnels</span>
+              <span class="brand-divider"></span>
+              <span class="service-tag" style="font-size:${isLg?'15':'11'}px;">${o.eyebrow}</span>
+            </div>
+            <div class="offer-glow" style="left:50%; bottom:-40px; width:${isLg?'700':'360'}px; height:${isLg?'700':'360'}px; transform:translateX(-50%);"></div>
+          </div>
+          <div class="panel" style="padding:0;">
+            <div style="position:absolute; left:${pad}; right:${pad}; top:50%; transform:translateY(-50%); display:flex; flex-direction:column; gap:${isLg?'16':'10'}px;">
+              <span class="eyebrow" style="font-size:${ebSz};">For coaches & consultants</span>
+              <div style="font-family:'Inter Tight'; font-weight:900; font-size:${hlSz}; line-height:1.05; letter-spacing:-0.025em; color:#fff;">${o.title}</div>
+              <span class="accent-rule" style="margin-top:${isLg?'4':'2'}px; width:${isLg?'88':'48'}px;"></span>
+              <div class="tagline" style="font-size:${subSz};">${o.sub}</div>
+            </div>
+          </div>
+        </div>
+        <div class="rail-h" style="top:58.33%; transform:translateY(-1px);"></div>
+        <div class="grain"></div>
+      </div>`;
+  } else if (ratio === '4:5') {
+    html = `
+      <div class="ad ${dim.c}" data-ratio="${ratio}">
+        <div class="split-v skew-top">
+          <div class="panel">
+            <div class="brand-strip" style="position:absolute; top:40px; left:48px;">
+              <div class="logo-mark"></div>
+              <span class="brand-name">Atomic Funnels</span>
+              <span class="brand-divider"></span>
+              <span class="service-tag">${o.eyebrow}</span>
+            </div>
+            <div style="position:absolute; left:48px; right:48px; top:54%; transform:translateY(-50%);">
+              <span class="eyebrow" style="font-size:26px;">For coaches & consultants</span>
+              <div style="margin-top:18px; font-family:'Inter Tight'; font-weight:900; font-size:58px; line-height:1.05; letter-spacing:-0.025em; color:#fff;">${o.title}</div>
+              <span class="accent-rule" style="margin-top:22px;"></span>
+              <div class="tagline" style="margin-top:18px; font-size:34px;">${o.sub}</div>
+            </div>
+          </div>
+          <div class="photo" style="position:relative;">
+            <img class="headshot" src="../headshots/${headshot}" alt="" style="object-position: center 8%;">
+            <div class="offer-glow" style="left:50%; top:50%; width:560px; height:560px; transform:translate(-50%,-50%);"></div>
+          </div>
+        </div>
+        <div class="rail-h" style="top:41.67%; transform:translateY(-1px);"></div>
+        <div class="grain"></div>
+      </div>`;
+  } else if (ratio === '9:16') {
+    html = `
+      <div class="ad ${dim.c}" data-ratio="${ratio}">
+        <div class="split-v skew-bottom">
+          <div class="photo" style="position:relative;">
+            <img class="headshot" src="../headshots/${headshot}" alt="" style="object-position: center 6%;">
+            <div class="brand-strip" style="position:absolute; z-index:10; top:60px; left:60px;">
+              <div class="logo-mark"></div>
+              <span class="brand-name">Atomic Funnels</span>
+              <span class="brand-divider"></span>
+              <span class="service-tag">${o.eyebrow}</span>
+            </div>
+            <div class="offer-glow" style="left:50%; bottom:0; width:800px; height:800px; transform:translate(-50%,30%);"></div>
+          </div>
+          <div class="panel" style="padding:0;">
+            <div style="position:absolute; left:60px; right:60px; top:50%; transform:translateY(-50%);">
+              <span class="eyebrow" style="font-size:20px;">For coaches & consultants</span>
+              <div style="margin-top:22px; font-family:'Inter Tight'; font-weight:900; font-size:68px; line-height:1.05; letter-spacing:-0.025em; color:#fff;">${o.title}</div>
+              <span class="accent-rule" style="margin-top:30px; width:88px; height:4px;"></span>
+              <div class="tagline" style="margin-top:28px; font-size:32px;">${o.sub}</div>
+            </div>
+          </div>
+        </div>
+        <div class="rail-h" style="top:58.33%; transform:translateY(-1px);"></div>
+        <div class="grain"></div>
+      </div>`;
+  }
+  document.body.innerHTML = html;
+})();
+</script>
+</body></html>

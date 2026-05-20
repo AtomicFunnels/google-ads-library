@@ -1,0 +1,167 @@
+/* ============================================================
+   VISUAL PRIMITIVES — pure visual brand elements (no text)
+   Designed for Google Ads Performance Max / Demand Gen compliance
+   ============================================================ */
+
+/* ---------- 1. Atomic genesis (exploding nucleus + ring system) ---------- */
+.v-genesis {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  display: flex; align-items: center; justify-content: center;
+}
+.v-genesis .nuc {
+  position: absolute;
+  width: 220px; height: 220px; border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, #22d3ee 25%, #06b6d4 55%, rgba(6,182,212,0) 80%);
+  filter: blur(0.3px);
+  box-shadow:
+    0 0 120px 40px rgba(6,182,212,0.65),
+    0 0 240px 100px rgba(6,182,212,0.35),
+    0 0 400px 160px rgba(124,58,237,0.20);
+}
+.v-genesis .ring {
+  position: absolute; border-radius: 50%;
+  border: 1px solid rgba(6,182,212,0.45);
+}
+.v-genesis .ring-1 { width: 480px; height: 480px; }
+.v-genesis .ring-2 { width: 680px; height: 680px; border-color: rgba(6,182,212,0.30); transform: rotate(18deg); }
+.v-genesis .ring-3 { width: 900px; height: 900px; border-color: rgba(6,182,212,0.18); }
+.v-genesis .ring-4 { width: 1180px; height: 1180px; border-color: rgba(6,182,212,0.10); }
+.v-genesis .pt {
+  position: absolute; width: 8px; height: 8px; border-radius: 50%;
+  background: #22d3ee; box-shadow: 0 0 18px 4px rgba(34,211,238,0.85);
+}
+.v-genesis .ray {
+  position: absolute; top: 50%; left: 50%;
+  width: 600px; height: 1px;
+  background: linear-gradient(90deg, rgba(34,211,238,0.6) 0%, rgba(34,211,238,0) 100%);
+  transform-origin: 0 0;
+}
+
+/* ---------- 2. Light-particle conversion funnel ---------- */
+.v-funnel {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  overflow: hidden;
+}
+.v-funnel .cone {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+}
+.v-funnel .cone-bg {
+  width: 800px; height: 600px;
+  background: conic-gradient(from 270deg at 50% 100%,
+    rgba(6,182,212,0) 0deg,
+    rgba(6,182,212,0.20) 15deg,
+    rgba(34,211,238,0.45) 30deg,
+    rgba(6,182,212,0.20) 45deg,
+    rgba(6,182,212,0) 60deg);
+  filter: blur(8px);
+  clip-path: polygon(15% 0%, 85% 0%, 60% 100%, 40% 100%);
+}
+.v-funnel .drop {
+  position: absolute; top: 50%; left: 50%;
+  width: 40px; height: 40px; border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, #22d3ee 40%, rgba(6,182,212,0) 75%);
+  box-shadow: 0 0 60px 18px rgba(6,182,212,0.75);
+  transform: translate(-50%, calc(-50% + 240px));
+}
+.v-funnel .particle {
+  position: absolute; width: 6px; height: 6px; border-radius: 50%;
+  background: #22d3ee;
+  box-shadow: 0 0 14px 3px rgba(34,211,238,0.85);
+}
+
+/* ---------- 3. Network / pipeline of nodes ---------- */
+.v-network {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+}
+.v-network svg { width: 100%; height: 100%; display: block; }
+.v-network .node {
+  fill: #22d3ee;
+  filter: drop-shadow(0 0 8px rgba(34,211,238,0.85));
+}
+.v-network .node-lg { fill: #06b6d4; }
+.v-network .line { stroke: rgba(6,182,212,0.45); stroke-width: 1.2; fill: none; }
+.v-network .line-bright { stroke: rgba(34,211,238,0.85); stroke-width: 1.8; }
+
+/* ---------- 4. Calendar constellation (abstract grid, no text) ---------- */
+.v-calendar {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  display: flex; align-items: center; justify-content: center;
+}
+.v-calendar .grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 14px;
+  padding: 40px;
+}
+.v-calendar .cell {
+  width: 80px; height: 80px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  backdrop-filter: blur(8px);
+  position: relative;
+}
+.v-calendar .cell.booked {
+  background: linear-gradient(135deg, rgba(34,211,238,0.40), rgba(6,182,212,0.20));
+  border: 1px solid rgba(34,211,238,0.65);
+  box-shadow:
+    0 0 24px rgba(6,182,212,0.45),
+    inset 0 0 30px rgba(34,211,238,0.20);
+}
+.v-calendar .cell.booked::after {
+  content: ""; position: absolute; inset: 14px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #22d3ee, #06b6d4);
+  box-shadow: 0 0 18px rgba(34,211,238,0.75);
+}
+.v-calendar .cell.glow {
+  background: rgba(34,211,238,0.12);
+  border-color: rgba(34,211,238,0.30);
+}
+
+/* ---------- 5. Light beams / portal ---------- */
+.v-beams {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  overflow: hidden;
+}
+.v-beams .beam {
+  position: absolute; left: 50%;
+  width: 4px; height: 1500px;
+  background: linear-gradient(180deg,
+    rgba(34,211,238,0) 0%,
+    rgba(34,211,238,0.5) 30%,
+    rgba(34,211,238,0.9) 50%,
+    rgba(34,211,238,0.5) 70%,
+    rgba(34,211,238,0) 100%);
+  filter: blur(2px);
+  transform-origin: 50% 50%;
+}
+.v-beams .core {
+  position: absolute; top: 50%; left: 50%;
+  width: 200px; height: 200px; border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, #22d3ee 30%, rgba(6,182,212,0) 70%);
+  box-shadow:
+    0 0 80px 30px rgba(6,182,212,0.65),
+    0 0 200px 80px rgba(6,182,212,0.30);
+  transform: translate(-50%, -50%);
+}
+
+/* ---------- 6. Particle starfield (universal premium texture) ---------- */
+.v-starfield {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+}
+.v-starfield .star {
+  position: absolute; width: 2px; height: 2px; border-radius: 50%;
+  background: rgba(255,255,255,0.45);
+}
+.v-starfield .star.bright {
+  width: 3px; height: 3px;
+  background: #22d3ee;
+  box-shadow: 0 0 8px rgba(34,211,238,0.85);
+}
+.v-starfield .star.large {
+  width: 4px; height: 4px;
+  background: rgba(255,255,255,0.7);
+  box-shadow: 0 0 6px rgba(255,255,255,0.7);
+}

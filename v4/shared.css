@@ -1,0 +1,490 @@
+/* Atomic Funnels v4 — Premium Design System
+ * Production-grade tokens. SOP-aligned. SaaS-tier visual quality.
+ */
+@import url('https://rsms.me/inter/inter.css');
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  /* === ATOMIC FUNNELS BRAND TOKENS ===
+   * Matches atomicfunnels.com Dark Mode Style Updated.html
+   * Signature: purple → cyan gradient (#8B5CF6 → #06B6D4) */
+  --bg:        #09071A;
+  --bg2:       #0F0C28;
+  --panel:     #16123A;
+  --card:      #141224;
+  --border:    #1f1d2e;
+  --code-bg:   #0D0A24;
+
+  --purple:    #8B5CF6;
+  --purple2:   #A78BFA;
+  --teal:      #06B6D4;
+  --teal2:     #22D3EE;
+
+  --white:     #FFFFFF;
+  --off:       #C8D0E8;
+  --muted:     #7A7FA8;
+  --success:   #34D399;
+  --gold:      #C9A84C;
+  --gold2:     #F5C451;
+  --yellow:    #FBBF24;
+
+  /* Legacy aliases (templates still use these) */
+  --navy-1000: #09071A;
+  --navy-900:  #09071A;
+  --navy-800:  #0F0C28;
+  --navy-700:  #16123A;
+  --navy-600:  #1c1751;
+  --cyan-400:  #22D3EE;
+  --cyan-500:  #06B6D4;
+  --cyan-300:  #A78BFA;
+  --magenta:   #ec4899;
+  --amber:     #C9A84C;
+
+  --w-95: rgba(255,255,255,0.95);
+  --w-85: rgba(255,255,255,0.85);
+  --w-70: rgba(255,255,255,0.70);
+  --w-65: rgba(200,208,232,0.85);
+  --w-45: rgba(200,208,232,0.55);
+  --w-25: rgba(255,255,255,0.25);
+  --w-10: rgba(255,255,255,0.10);
+
+  /* === SPACING (4px base) === */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px;
+  --s-5: 20px; --s-6: 24px; --s-7: 32px; --s-8: 40px;
+  --s-9: 56px; --s-10: 80px; --s-11: 112px;
+
+  /* === TYPE SCALE (bumped up — fixes "subtext too small" issue) === */
+  --t-display-xl: 208px;
+  --t-display-lg: 156px;
+  --t-display-md: 116px;
+  --t-display-sm: 80px;
+  --t-h1: 40px;
+  --t-h2: 34px;
+  --t-h3: 28px;   /* was 24 */
+  --t-h4: 22px;   /* new */
+  --t-body-lg: 20px;
+  --t-body: 18px; /* was 16 */
+  --t-eyebrow: 15px; /* was 13 */
+  --t-micro: 13px;   /* was 11 */
+  --t-disclaimer: 11px; /* was 10 */
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  background: #000;
+  font-family: 'Inter Tight', 'Inter', system-ui, -apple-system, sans-serif;
+  font-feature-settings: 'cv11','ss01','ss03';
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  color: var(--white);
+  overflow: hidden;
+}
+
+/* === AD FRAME === */
+.ad {
+  position: relative;
+  overflow: hidden;
+  background: var(--navy-900);
+  isolation: isolate;
+}
+.ad-1200x628 { width: 1200px; height: 628px; }
+.ad-600x600 { width: 600px; height: 600px; }
+.ad-960x1200 { width: 960px; height: 1200px; }
+.ad-1080x1920 { width: 1080px; height: 1920px; }
+.ad-1200x1200 { width: 1200px; height: 1200px; }
+.ad-1200x300 { width: 1200px; height: 300px; }
+
+/* === SPLIT-PANEL LAYOUT (the new core composition) ===
+ * Solid navy text panel on one side, photo on the other.
+ * Hairline cyan rail divides them with a soft glow. */
+.split-h {
+  position: absolute; inset: 0; z-index: 4;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.split-h.skew-left  { grid-template-columns: 5fr 7fr; }
+.split-h.skew-right { grid-template-columns: 7fr 5fr; }
+
+.split-v {
+  position: absolute; inset: 0; z-index: 4;
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+}
+.split-v.skew-top    { grid-template-rows: 5fr 7fr; }
+.split-v.skew-bottom { grid-template-rows: 7fr 5fr; }
+
+/* The TEXT PANEL — atmospheric purple→cyan brand gradient.
+ * Aligned with atomicfunnels.com signature gradient (#8B5CF6 → #06B6D4). */
+.panel {
+  position: relative;
+  background:
+    radial-gradient(ellipse 700px 500px at 15% 20%, rgba(139,92,246,0.22) 0%, transparent 60%),
+    radial-gradient(ellipse 600px 500px at 90% 90%, rgba(6,182,212,0.18) 0%, transparent 65%),
+    radial-gradient(ellipse 500px 400px at 60% 50%, rgba(167,139,250,0.10) 0%, transparent 70%),
+    linear-gradient(135deg, #09071A 0%, #16123A 45%, #1e1454 100%);
+  overflow: hidden;
+  isolation: isolate;
+}
+/* Brand dot-grid texture */
+.panel::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: radial-gradient(circle, rgba(167,139,250,0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+  opacity: 0.65;
+  mask-image: radial-gradient(ellipse 700px 600px at 30% 50%, black 25%, transparent 85%);
+  pointer-events: none;
+}
+/* Soft inner glow — purple-cyan bloom */
+.panel::after {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 800px 400px at 25% 100%, rgba(139,92,246,0.18) 0%, transparent 65%),
+    radial-gradient(ellipse 500px 300px at 80% 10%, rgba(34,211,238,0.10) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* PHOTO PANE — clean cut, no aggressive tint */
+.photo {
+  position: relative;
+  overflow: hidden;
+  background: var(--navy-900);
+}
+.photo img.headshot {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  z-index: 1;
+}
+/* Soft inner shadow + subtle desaturation to match brand mood */
+.photo::after {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 400px 300px at 0% 50%, rgba(15,12,40,0.55) 0%, transparent 55%),
+    linear-gradient(90deg, rgba(15,12,40,0.30) 0%, transparent 30%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* === DIVIDER RAIL — purple→cyan brand gradient === */
+.rail-v {
+  position: absolute; top: 0; bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, transparent 0%, var(--purple) 15%, var(--teal) 85%, transparent 100%);
+  box-shadow: 0 0 24px rgba(139,92,246,0.45), 0 0 24px rgba(6,182,212,0.45);
+  z-index: 5;
+}
+.rail-h {
+  position: absolute; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, var(--purple) 15%, var(--teal) 85%, transparent 100%);
+  box-shadow: 0 0 24px rgba(139,92,246,0.45), 0 0 24px rgba(6,182,212,0.45);
+  z-index: 5;
+}
+
+/* === HEADSHOT (legacy full-bleed) === */
+.headshot {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  z-index: 1;
+}
+
+/* === TINTS (for full-bleed templates like UGC caption / reputation defense) === */
+.tint-navy-vignette {
+  position: absolute; inset: 0; z-index: 2;
+  background:
+    radial-gradient(ellipse 800px 600px at 50% 40%, transparent 0%, rgba(5,4,24,0.45) 70%, rgba(5,4,24,0.85) 100%),
+    linear-gradient(180deg, rgba(5,4,24,0.20) 0%, transparent 30%, transparent 70%, rgba(5,4,24,0.65) 100%);
+}
+.tint-bottom-soft {
+  position: absolute; inset: 0; z-index: 2;
+  background: linear-gradient(0deg, rgba(5,4,24,0.78) 0%, rgba(15,12,40,0.30) 35%, transparent 55%);
+}
+
+/* === FILM GRAIN === */
+.grain {
+  position: absolute; inset: 0; z-index: 9; pointer-events: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.42 0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.10'/></svg>");
+  mix-blend-mode: overlay;
+}
+
+/* === BRAND IDENTITY STRIP === */
+.brand-strip {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  z-index: 6;
+}
+.brand-strip .logo-mark {
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--purple) 0%, var(--teal) 100%);
+  box-shadow: 0 0 22px rgba(139,92,246,0.40), 0 0 16px rgba(6,182,212,0.30), inset 0 1px 0 rgba(255,255,255,0.45);
+  position: relative;
+  flex: none;
+}
+.brand-strip .logo-mark::after {
+  /* Concentric ring */
+  content: ''; position: absolute; inset: 7px;
+  border: 1.8px solid var(--bg);
+  border-radius: 50%;
+}
+.brand-strip .logo-mark::before {
+  content: ''; position: absolute; top: 50%; left: 50%;
+  width: 7px; height: 7px;
+  background: var(--bg);
+  border-radius: 50%;
+  transform: translate(-50%,-50%);
+  z-index: 1;
+}
+.brand-strip .brand-name {
+  font-family: 'Inter Tight', sans-serif;
+  font-weight: 900;
+  font-size: 22px;
+  letter-spacing: -0.005em;
+  color: var(--white);
+}
+.brand-strip .brand-divider {
+  width: 1px; height: 22px;
+  background: rgba(255,255,255,0.20);
+}
+.brand-strip .service-tag {
+  font-family: 'Inter Tight', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  /* purple→cyan gradient on text */
+  background: linear-gradient(135deg, var(--purple2) 0%, var(--teal2) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* === DISPLAY NUMBER (hero stat) — purple→cyan gradient text === */
+.display-num {
+  font-family: 'Inter Tight', sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.048em;
+  line-height: 0.88;
+  background: linear-gradient(135deg, var(--purple2) 0%, var(--teal2) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 50px rgba(139,92,246,0.30)) drop-shadow(0 0 30px rgba(34,211,238,0.25));
+  font-variant-numeric: tabular-nums;
+}
+.display-num.white {
+  background: none;
+  -webkit-text-fill-color: var(--white);
+  color: var(--white);
+}
+.display-num .unit {
+  background: linear-gradient(135deg, var(--purple) 0%, var(--teal) 100%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  font-weight: 700;
+  opacity: 0.65;
+}
+.display-num--xl { font-size: var(--t-display-xl); }
+.display-num--lg { font-size: var(--t-display-lg); }
+.display-num--md { font-size: var(--t-display-md); }
+.display-num--sm { font-size: var(--t-display-sm); }
+
+/* Stat label — BIGGER so it's actually readable (was 26 → mobile-readable 36) */
+.stat-label {
+  font-family: 'Inter Tight', sans-serif;
+  font-weight: 700;
+  font-size: 36px;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  color: var(--off);
+  max-width: 92%;
+}
+
+/* === EYEBROW — bigger, purple→cyan gradient text (was 15 → 20) === */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-family: 'Inter Tight', sans-serif;
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, var(--purple2) 0%, var(--teal2) 100%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.eyebrow::before {
+  content: '';
+  width: 28px; height: 2px;
+  background: linear-gradient(90deg, var(--purple) 0%, var(--teal) 100%);
+  border-radius: 1px;
+}
+
+/* === ACCENT RULE — purple→cyan gradient === */
+.accent-rule {
+  display: block;
+  width: 64px; height: 3px;
+  background: linear-gradient(90deg, var(--purple) 0%, var(--teal) 100%);
+  border-radius: 2px;
+  box-shadow: 0 0 14px rgba(139,92,246,0.45), 0 0 14px rgba(6,182,212,0.45);
+}
+
+/* === Tagline — BIGGER for mobile readability (was 22 → 32) === */
+.tagline {
+  font-family: 'Inter Tight', sans-serif;
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+  color: var(--white);
+  max-width: 94%;
+}
+
+/* === DISCLAIMER === */
+.disclaimer {
+  position: absolute;
+  font-family: 'Inter', sans-serif;
+  font-size: var(--t-disclaimer);
+  font-weight: 400;
+  color: var(--w-45);
+  letter-spacing: 0.02em;
+  z-index: 7;
+  line-height: 1.4;
+}
+
+/* === UGC CAPTION BLOCK (Hormozi mid-sentence cap) === */
+.ugc-caption {
+  display: inline-block;
+  padding: 14px 22px;
+  background: var(--white);
+  color: var(--navy-1000);
+  font-family: 'Inter Tight', sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.015em;
+  line-height: 1.05;
+  text-transform: uppercase;
+  box-shadow:
+    0 12px 32px rgba(0,0,0,0.45),
+    inset 0 1px 0 rgba(255,255,255,1);
+  border-radius: 2px;
+}
+.ugc-caption.cyan { background: var(--cyan-400); color: var(--navy-1000); }
+.ugc-caption.magenta { background: var(--magenta); color: var(--white); }
+.ugc-caption.dark { background: var(--navy-900); color: var(--cyan-400); box-shadow: 0 12px 32px rgba(0,0,0,0.55), inset 0 0 0 1px rgba(34,211,238,0.45); }
+
+/* === STAT PANELS (before/after) — bigger fonts, brand gradient on AFTER === */
+.stat-panel {
+  border-radius: 14px;
+  padding: var(--s-7);
+  position: relative;
+  isolation: isolate;
+}
+.stat-panel--before {
+  background: linear-gradient(180deg, rgba(80,40,55,0.30) 0%, rgba(40,20,30,0.55) 100%);
+  border: 1px solid rgba(122,127,168,0.40);
+}
+.stat-panel--after {
+  background:
+    linear-gradient(180deg, rgba(139,92,246,0.18) 0%, rgba(6,182,212,0.28) 100%);
+  border: 1px solid rgba(167,139,250,0.55);
+  box-shadow: 0 0 40px rgba(139,92,246,0.22), 0 0 24px rgba(34,211,238,0.18), inset 0 1px 0 rgba(255,255,255,0.10);
+}
+.stat-panel__label {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--w-65);
+  margin-bottom: var(--s-3);
+}
+.stat-panel__value {
+  font-family: 'Inter Tight', sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--white);
+}
+.stat-panel--after .stat-panel__value {
+  background: linear-gradient(135deg, var(--purple2) 0%, var(--teal2) 100%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.stat-panel__sub {
+  font-size: 19px;
+  color: var(--off);
+  margin-top: var(--s-3);
+  font-weight: 600;
+  line-height: 1.30;
+}
+
+/* === BIG YELLOW CURVED ARROW (Before → After transition) === */
+.curved-arrow {
+  position: absolute;
+  z-index: 6;
+  filter: drop-shadow(0 0 18px rgba(251,191,36,0.55)) drop-shadow(0 4px 12px rgba(0,0,0,0.4));
+  pointer-events: none;
+}
+
+/* === GLASS CARD (for floating elements on photo) === */
+.glass-card {
+  background: rgba(15,12,40,0.78);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(34,211,238,0.30);
+  border-radius: 16px;
+  padding: var(--s-7);
+  box-shadow:
+    0 30px 60px -16px rgba(0,0,0,0.65),
+    0 0 40px rgba(34,211,238,0.15),
+    inset 0 1px 0 rgba(255,255,255,0.08);
+}
+
+/* === PDF MOCKUP === */
+.pdf-mock {
+  width: 200px; height: 260px;
+  background: linear-gradient(135deg, var(--navy-700) 0%, var(--navy-800) 100%);
+  border: 1px solid rgba(34,211,238,0.45);
+  border-radius: 8px;
+  box-shadow:
+    0 36px 72px -18px rgba(0,0,0,0.65),
+    0 0 36px rgba(34,211,238,0.18),
+    inset 0 1px 0 rgba(255,255,255,0.06);
+  padding: var(--s-6);
+  position: relative;
+  isolation: isolate;
+}
+.pdf-mock::before {
+  content: 'PDF';
+  position: absolute; top: 14px; right: 14px;
+  font-size: 9px; font-weight: 800;
+  color: var(--cyan-400);
+  letter-spacing: 0.20em;
+  opacity: 0.85;
+}
+.pdf-mock h4 {
+  color: var(--white);
+  font-size: 16px;
+  font-weight: 900;
+  font-family: 'Inter Tight', sans-serif;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  margin-top: 22px;
+}
+.pdf-mock .pdf-rule {
+  display: block;
+  width: 32px; height: 2px;
+  background: var(--cyan-400);
+  border-radius: 1px;
+  margin: 14px 0;
+}
+.pdf-line { height: 5px; background: rgba(255,255,255,0.18); border-radius: 3px; margin: 6px 0; }
+.pdf-line.short { width: 55%; }
+.pdf-line.medium { width: 78%; }
+.pdf-line.accent { background: rgba(34,211,238,0.50); width: 42%; }

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>H1 — Booked Calendar (1200×628)</title>
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+  .ad { background: #0a0820; }
+  .bg-cal {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 800px 600px at 50% 40%, rgba(6,182,212,0.30), transparent 65%),
+      radial-gradient(circle 400px at 10% 100%, rgba(124,58,237,0.22), transparent 70%),
+      linear-gradient(135deg, #050418 0%, #0f0c28 50%, #1c1751 100%);
+  }
+  /* Calendar dashboard frame */
+  .cal-frame {
+    position: absolute; z-index: 3;
+    top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 920px; height: 480px;
+    background: linear-gradient(180deg, rgba(20,16,52,0.85), rgba(10,8,32,0.95));
+    border: 1px solid rgba(34,211,238,0.22);
+    border-radius: 22px;
+    box-shadow:
+      0 40px 120px -20px rgba(6,182,212,0.30),
+      inset 0 1px 0 rgba(255,255,255,0.06);
+    padding: 36px 40px;
+    backdrop-filter: blur(8px);
+  }
+  /* Window-chrome dots (visual hint of "it's a dashboard" without mimicking specific OS) */
+  .cal-chrome {
+    display: flex; gap: 6px;
+    margin-bottom: 24px;
+  }
+  .cal-chrome .dot { width: 10px; height: 10px; border-radius: 50%; opacity: 0.5; }
+  .cal-chrome .dot:nth-child(1) { background: #ff6b6b; }
+  .cal-chrome .dot:nth-child(2) { background: #fbbf24; }
+  .cal-chrome .dot:nth-child(3) { background: #4ade80; }
+  /* Week header strip */
+  .day-strip { display: grid; grid-template-columns: 60px repeat(7, 1fr); gap: 8px; margin-bottom: 12px; }
+  .day-strip .day-label {
+    height: 20px; border-radius: 4px;
+    background: rgba(255,255,255,0.08);
+  }
+  .day-strip .day-label.first { background: rgba(255,255,255,0); }
+  /* Calendar body: 7 columns, multiple time-row blocks */
+  .cal-body {
+    display: grid; grid-template-columns: 60px repeat(7, 1fr); gap: 8px;
+  }
+  .time-label { height: 36px; border-radius: 6px; background: rgba(255,255,255,0.04); }
+  .cal-cell {
+    height: 36px; border-radius: 6px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.05);
+    position: relative;
+  }
+  .cal-cell.booked {
+    background: linear-gradient(135deg, #22d3ee, #06b6d4);
+    box-shadow: 0 0 14px rgba(34,211,238,0.55), inset 0 1px 0 rgba(255,255,255,0.35);
+    border-color: rgba(34,211,238,0.65);
+  }
+  .cal-cell.booked-soft {
+    background: linear-gradient(135deg, rgba(34,211,238,0.55), rgba(6,182,212,0.35));
+    border-color: rgba(34,211,238,0.40);
+  }
+  .cal-cell.span-2 { grid-row: span 2; height: 76px; }
+  /* Sparkle / activity glow */
+  .glow-tag {
+    position: absolute; z-index: 4;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: #22d3ee; box-shadow: 0 0 18px 4px rgba(34,211,238,0.85);
+  }
+  .grain {
+    position: absolute; inset: 0; z-index: 6; pointer-events: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.18'/></svg>");
+    mix-blend-mode: overlay;
+  }
+</style>
+</head><body>
+<div class="ad ad-1200x628">
+  <div class="bg-cal"></div>
+
+  <div class="cal-frame">
+    <div class="cal-chrome"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+
+    <!-- Days header (Mon-Sun) -->
+    <div class="day-strip">
+      <div class="day-label first"></div>
+      <div class="day-label"></div>
+      <div class="day-label"></div>
+      <div class="day-label"></div>
+      <div class="day-label"></div>
+      <div class="day-label"></div>
+      <div class="day-label"></div>
+      <div class="day-label"></div>
+    </div>
+
+    <!-- 8 rows of time slots -->
+    <div class="cal-body">
+      <!-- Row 1 -->
+      <div class="time-label"></div>
+      <div class="cal-cell booked"></div>
+      <div class="cal-cell"></div>
+      <div class="cal-cell booked"></div>
+      <div class="cal-cell booked-soft"></div>
+      <div class="cal-cell booked"></div>
+      <div class="cal-cell"></div>
+      <div class="cal-cell booked"></div>
+      <!-- Row 2 -->
+      <div class="time-label"></div>
+      <div class="cal-cell booked"></div>
+      <div class="cal-cell booked"></div>
+      <div class="cal-cell"></div>
+      <div class="cal-cell booked"></div>
+      <div class="cal-cell booked-soft"></div>
+      <div class="cal-cell booked"></div>
+      <div class="cal-cell"></div>
+      <!-- Row 3 -->
+      <div class="time-label"></div>
+      <div class="cal-cell"></div>
+      <div class="cal-cell booked"></div>
+      <div class="cal-cell booked"></div>
+      <div class="cal-cell"></div>
+      <div class="cal-cell booked"></div>
+      <div class="cal-cell booked"></div>
+      <div class="cal-cell booked-soft"></div>
+      <!-- Row 4 -->
+      <div class="time-label"></div>
+      <div class="cal-cell booked"></div>
+      <div class="cal-cell booked-soft"></div>
+      <div class="cal-cell booked"></div>
+      <div class="cal-cell booked"></div>
+      <div class="cal-cell"></div>
+      <div class="cal-cell"></div>
+      <div class="cal-cell booked"></div>
+      <!-- Row 5 -->
+      <div class="time-label"></div>
+      <div class="cal-cell"></div>
+      <div class="cal-cell booked"></div>
+      <div class="cal-cell booked"></div>
+      <div class="cal-cell booked"></div>
+      <div class="cal-cell booked-soft"></div>
+      <div class="cal-cell booked"></div>
+      <div class="cal-cell booked"></div>
+      <!-- Row 6 -->
+      <div class="time-label"></div>
+      <div class="cal-cell booked"></div>
+      <div class="cal-cell booked"></div>
+      <div class="cal-cell"></div>
+      <div class="cal-cell booked-soft"></div>
+      <div class="cal-cell booked"></div>
+      <div class="cal-cell"></div>
+      <div class="cal-cell booked"></div>
+    </div>
+  </div>
+
+  <!-- Activity sparkles around the calendar -->
+  <div class="glow-tag" style="top:18%; left:8%;"></div>
+  <div class="glow-tag" style="bottom:14%; right:9%; width:18px; height:18px;"></div>
+  <div class="glow-tag" style="top:14%; right:7%; width:10px; height:10px;"></div>
+  <div class="glow-tag" style="bottom:18%; left:6%; width:12px; height:12px;"></div>
+
+  <div class="grain"></div>
+</div>
+</body></html>

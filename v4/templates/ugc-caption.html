@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>UGC Caption Ad</title>
+<link rel="stylesheet" href="../shared.css">
+<style>
+  body { display: flex; align-items: center; justify-content: center; min-height: 100vh; background: #000; }
+  .cap-xl { font-size: 60px; padding: 24px 34px; }
+  .cap-lg { font-size: 40px; padding: 16px 24px; }
+  .cap-md { font-size: 30px; padding: 14px 20px; }
+</style>
+</head><body>
+<script src="../data.js?v=5"></script>
+<script>
+(function() {
+  const q = new URLSearchParams(location.search);
+  const headshot = q.get('headshot') || HEADSHOTS[0].f;
+  const ratio = q.get('ratio') || '9:16';
+  const capVariant = parseInt(q.get('v') || 0);
+
+  const caption = UGC_CAPTIONS[capVariant % UGC_CAPTIONS.length];
+  const capColor = capVariant % 3 === 0 ? '' : (capVariant % 3 === 1 ? 'cyan' : 'dark');
+
+  const ratioDims = {
+    '1.91:1':    { c: 'ad-1200x628' },
+    '1:1':       { c: 'ad-600x600' },
+    '4:5':       { c: 'ad-960x1200' },
+    '9:16':      { c: 'ad-1080x1920' },
+    '1200x1200': { c: 'ad-1200x1200' }
+  };
+  const dim = ratioDims[ratio] || ratioDims['9:16'];
+  const capCls = ratio === '9:16' ? 'cap-xl' : ratio === '1.91:1' ? 'cap-lg' : 'cap-md';
+  const captionTop = ratio === '9:16' ? '65%' : ratio === '4:5' ? '62%' : '72%';
+  const padding = ratio === '9:16' ? '60px' : '48px';
+
+  let html;
+  if (ratio === '1:1' || ratio === '1200x1200') {
+    const isLg = ratio === '1200x1200';
+    const pad = isLg ? '48px' : '28px';
+    const capSize = isLg ? '38px' : '24px';
+    html = `
+      <div class="ad ${dim.c}" data-ratio="${ratio}">
+        <div class="split-v skew-bottom">
+          <div class="photo">
+            <img class="headshot" src="../headshots/${headshot}" alt="" style="object-position: center 8%;">
+            <div class="brand-strip" style="position:absolute; z-index:10; top:${isLg?'36':'20'}px; left:${pad};">
+              <div class="logo-mark"></div>
+              <span class="brand-name" style="font-size:${isLg?'22':'14'}px;">Atomic Funnels</span>
+              <span class="brand-divider"></span>
+              <span class="service-tag" style="font-size:${isLg?'15':'11'}px;">High-Ticket Funnels</span>
+            </div>
+          </div>
+          <div class="panel" style="padding:0;">
+            <div style="position:absolute; left:${pad}; right:${pad}; top:50%; transform:translateY(-50%); display:flex; flex-direction:column; gap:${isLg?'22':'14'}px;">
+              <span class="ugc-caption ${capColor}" style="font-size:${capSize}; padding:${isLg?'14px 20px':'10px 14px'}; max-width:96%;">${caption}</span>
+              <span class="accent-rule" style="width:${isLg?'88':'48'}px;"></span>
+              <div style="font-family:'Inter Tight'; font-weight:800; font-size:${isLg?'30':'22'}px; color:#fff; letter-spacing:-0.015em; line-height:1.30;">Done-for-you funnel build · 2CCX award winner</div>
+            </div>
+          </div>
+        </div>
+        <div class="rail-h" style="top:58.33%; transform:translateY(-1px);"></div>
+        <div class="grain"></div>
+      </div>`;
+  } else {
+    html = `
+      <div class="ad ${dim.c}" data-ratio="${ratio}">
+        <img class="headshot" src="../headshots/${headshot}" alt="" style="object-position: center 8%;">
+        <div style="position:absolute; inset:0; z-index:2; background:radial-gradient(ellipse 800px 600px at 50% 40%, transparent 0%, rgba(15,12,40,0.40) 60%, rgba(9,7,26,0.85) 100%), linear-gradient(180deg, rgba(9,7,26,0.15) 0%, transparent 30%, transparent 70%, rgba(9,7,26,0.65) 100%);"></div>
+        <div class="brand-strip" style="position:absolute; top:${ratio==='9:16'?'60':'36'}px; left:${padding}; z-index:6;">
+          <div class="logo-mark"></div>
+          <span class="brand-name">Atomic Funnels</span>
+          <span class="brand-divider"></span>
+          <span class="service-tag">High-Ticket Funnels</span>
+        </div>
+        <div style="position:absolute; z-index:5; left:${padding}; right:${padding}; top:${captionTop}; transform:translateY(-50%);">
+          <span class="ugc-caption ${capCls} ${capColor}" style="max-width:92%;">${caption}</span>
+        </div>
+        <div style="position:absolute; bottom:${ratio==='9:16'?'180':'40'}px; left:${padding}; right:${padding}; z-index:6;">
+          <span class="accent-rule"></span>
+          <div style="margin-top:14px; font-family:'Inter Tight'; font-weight:800; font-size:${ratio==='9:16'?'34':'28'}px; color:#fff; letter-spacing:-0.015em; line-height:1.25;">Done-for-you funnel build · 2CCX award winner</div>
+        </div>
+        <div class="grain"></div>
+      </div>`;
+  }
+  document.body.innerHTML = html;
+})();
+</script>
+</body></html>

@@ -1,0 +1,299 @@
+/* ============================================================
+   ATOMIC FUNNELS — Google Ads asset system
+   Brand tokens, type ramp, ad-canvas frame, shared primitives
+   ============================================================ */
+
+:root {
+  /* Core palette (from atomicfunnels.com) */
+  --af-bg: #0f0c28;
+  --af-bg-2: #16123a;
+  --af-bg-3: #1c1751;
+  --af-cyan: #06b6d4;
+  --af-cyan-bright: #22d3ee;
+  --af-cyan-glow: rgba(6, 182, 212, 0.55);
+  --af-white: #ffffff;
+  --af-text-soft: #c8d0e8;
+  --af-text-mute: #8a94a6;
+  --af-gold: #f5c451;
+  --af-border: rgba(255, 255, 255, 0.08);
+
+  /* Type */
+  --af-display: "Inter", "AktivGrotesk", "Helvetica Neue", Arial, sans-serif;
+  --af-body: "Inter", "AktivGrotesk", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Use Inter from Google Fonts as the closest free analogue to AktivGrotesk */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  font-family: var(--af-body);
+  background: #1a1a1a;
+  color: var(--af-white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ----- AD CANVAS — locks each ad to exact pixel dims ----- */
+.ad {
+  position: relative;
+  overflow: hidden;
+  background: var(--af-bg);
+  isolation: isolate;
+  font-family: var(--af-display);
+}
+
+.ad-1200x628 { width: 1200px; height: 628px; }
+.ad-600x600  { width: 600px;  height: 600px; }
+.ad-1200x1200 { width: 1200px; height: 1200px; }
+.ad-1200x300 { width: 1200px; height: 300px; }
+
+/* ----- Background layers ----- */
+.bg-gradient-radial {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 75% 30%, rgba(6, 182, 212, 0.28), transparent 60%),
+    radial-gradient(ellipse 70% 50% at 15% 80%, rgba(124, 58, 237, 0.22), transparent 60%),
+    linear-gradient(135deg, #0f0c28 0%, #16123a 55%, #1c1751 100%);
+  z-index: 0;
+}
+
+.bg-gradient-orbit {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(circle 380px at 85% 50%, rgba(6, 182, 212, 0.35), transparent 65%),
+    radial-gradient(circle 280px at 10% 110%, rgba(124, 58, 237, 0.30), transparent 70%),
+    linear-gradient(160deg, #0a0820 0%, #16123a 50%, #1c1751 100%);
+  z-index: 0;
+}
+
+/* Subtle dot grid for premium texture */
+.bg-dotgrid::before {
+  content: ""; position: absolute; inset: 0;
+  background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Noise overlay */
+.bg-noise::after {
+  content: ""; position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.22'/></svg>");
+  mix-blend-mode: overlay; opacity: 0.35;
+  z-index: 2; pointer-events: none;
+}
+
+/* ----- Atomic Orbit visual (signature) -----
+   Animated/static orbital rings + nucleus. Lives behind copy. */
+.orbit-stage {
+  position: absolute; z-index: 1;
+  pointer-events: none;
+}
+.orbit-ring {
+  position: absolute; top: 50%; left: 50%;
+  border: 1px solid rgba(6, 182, 212, 0.35);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+.orbit-nucleus {
+  position: absolute; top: 50%; left: 50%;
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #22d3ee 0%, #06b6d4 40%, rgba(6,182,212,0) 75%);
+  filter: blur(0.5px);
+  transform: translate(-50%, -50%);
+  box-shadow:
+    0 0 60px 20px rgba(6,182,212,0.55),
+    0 0 120px 40px rgba(6,182,212,0.25);
+}
+.orbit-particle {
+  position: absolute;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--af-cyan-bright);
+  box-shadow: 0 0 20px 4px rgba(34, 211, 238, 0.8);
+}
+
+/* ----- Content layer ----- */
+.ad-content {
+  position: relative; z-index: 5;
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column;
+  padding: 56px;
+}
+
+.ad-600x600 .ad-content { padding: 40px; }
+.ad-1200x300 .ad-content { padding: 32px 56px; }
+.ad-1200x1200 .ad-content { padding: 80px; }
+
+/* ----- Award badge ----- */
+.badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 14px;
+  background: rgba(6, 182, 212, 0.10);
+  border: 1px solid rgba(6, 182, 212, 0.45);
+  border-radius: 999px;
+  font-size: 13px; font-weight: 600; letter-spacing: 0.04em;
+  color: var(--af-cyan-bright);
+  text-transform: uppercase;
+  backdrop-filter: blur(4px);
+  width: fit-content;
+}
+.badge .dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--af-cyan-bright);
+  box-shadow: 0 0 8px var(--af-cyan-bright);
+}
+.badge svg { width: 14px; height: 14px; }
+
+/* ----- Headline ramp ----- */
+.h-xxl { font-size: 76px; font-weight: 800; line-height: 0.98; letter-spacing: -0.025em; color: var(--af-white); }
+.h-xl  { font-size: 60px; font-weight: 800; line-height: 1.02; letter-spacing: -0.02em;  color: var(--af-white); }
+.h-lg  { font-size: 48px; font-weight: 800; line-height: 1.04; letter-spacing: -0.018em; color: var(--af-white); }
+.h-md  { font-size: 38px; font-weight: 800; line-height: 1.08; letter-spacing: -0.015em; color: var(--af-white); }
+.h-sm  { font-size: 30px; font-weight: 700; line-height: 1.15; letter-spacing: -0.01em;  color: var(--af-white); }
+
+.eyebrow {
+  font-size: 14px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.18em;
+  color: var(--af-cyan-bright);
+}
+
+.support {
+  font-size: 20px; font-weight: 500; line-height: 1.35;
+  color: var(--af-text-soft);
+}
+.support-sm { font-size: 16px; }
+
+/* Cyan emphasis on words */
+.accent { color: var(--af-cyan-bright); }
+.accent-glow { color: var(--af-cyan-bright); text-shadow: 0 0 24px rgba(6,182,212,0.55); }
+
+/* ----- CTA pill ----- */
+.cta {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 16px 26px;
+  background: linear-gradient(135deg, #22d3ee 0%, #06b6d4 100%);
+  color: #062c33;
+  font-size: 18px; font-weight: 800; letter-spacing: -0.01em;
+  border-radius: 12px;
+  box-shadow:
+    0 10px 30px -10px rgba(6, 182, 212, 0.65),
+    inset 0 1px 0 rgba(255,255,255,0.4);
+  width: fit-content;
+}
+.cta-sm { padding: 12px 18px; font-size: 15px; border-radius: 10px; }
+.cta-lg { padding: 20px 32px; font-size: 22px; border-radius: 14px; }
+.cta::after { content: "→"; font-size: 1.1em; font-weight: 900; }
+
+/* ----- Logo lockups ----- */
+.logo-mark {
+  display: inline-flex; align-items: center; gap: 14px;
+  font-weight: 800; letter-spacing: -0.02em;
+  color: var(--af-white);
+}
+.logo-mark .nucleus-mini {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: radial-gradient(circle, #22d3ee 30%, #06b6d4 70%);
+  box-shadow: 0 0 24px 6px rgba(6,182,212,0.55);
+  position: relative;
+}
+.logo-mark .nucleus-mini::before,
+.logo-mark .nucleus-mini::after {
+  content: ""; position: absolute; inset: -10px;
+  border: 1.5px solid rgba(6,182,212,0.55);
+  border-radius: 50%;
+}
+.logo-mark .nucleus-mini::after {
+  inset: -20px;
+  border-color: rgba(6,182,212,0.30);
+}
+.logo-mark .word { font-size: 22px; }
+
+/* ----- Filmstrip spacing utilities ----- */
+.row { display: flex; align-items: center; gap: 12px; }
+.col { display: flex; flex-direction: column; }
+.spacer { flex: 1 1 auto; }
+.stack-12 > * + * { margin-top: 12px; }
+.stack-16 > * + * { margin-top: 16px; }
+.stack-20 > * + * { margin-top: 20px; }
+.stack-24 > * + * { margin-top: 24px; }
+.stack-32 > * + * { margin-top: 32px; }
+
+/* ----- Visual sub-elements ----- */
+.chip {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 12px; border-radius: 10px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.10);
+  color: var(--af-text-soft); font-weight: 600; font-size: 14px;
+  backdrop-filter: blur(6px);
+}
+.chip .pulse {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: #4ade80; box-shadow: 0 0 8px #4ade80;
+}
+
+/* Mini calendar visual */
+.calendar-card {
+  position: relative;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 16px;
+  padding: 18px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 30px 60px -20px rgba(0,0,0,0.5);
+}
+.calendar-card .row-slot {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 12px; border-radius: 10px;
+  font-size: 13px; font-weight: 600;
+  background: rgba(6,182,212,0.10);
+  border: 1px solid rgba(6,182,212,0.30);
+  color: var(--af-cyan-bright);
+}
+.calendar-card .row-slot + .row-slot { margin-top: 8px; }
+.calendar-card .row-slot .when { color: var(--af-text-soft); font-weight: 500; }
+
+/* For gallery page only */
+.gallery-page {
+  padding: 32px;
+  background: #f6f6f8;
+  color: #1a1a1a;
+}
+.gallery-page h1 {
+  font-size: 28px; font-weight: 800; margin-bottom: 8px;
+  letter-spacing: -0.02em;
+}
+.gallery-page .meta { color: #555; margin-bottom: 24px; }
+.gallery-section { margin-bottom: 48px; }
+.gallery-section h2 {
+  font-size: 18px; font-weight: 700; margin-bottom: 12px;
+  text-transform: uppercase; letter-spacing: 0.06em; color: #333;
+}
+.gallery-card {
+  display: inline-block; margin: 0 24px 24px 0;
+  vertical-align: top;
+  box-shadow: 0 20px 40px -16px rgba(0,0,0,0.25);
+  border-radius: 6px; overflow: hidden;
+  background: #000;
+}
+.gallery-card .label {
+  background: #111; color: #fff; padding: 8px 12px;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.04em;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.gallery-card .label a {
+  color: var(--af-cyan-bright); text-decoration: none; font-weight: 700;
+}
+.scaled-50 { transform: scale(0.5); transform-origin: top left; }
+.scaled-50-wrap-1200x628 { width: 600px; height: 314px; }
+.scaled-50-wrap-600x600  { width: 300px; height: 300px; }
+.scaled-50-wrap-1200x1200{ width: 600px; height: 600px; }
+.scaled-50-wrap-1200x300 { width: 600px; height: 150px; }
+.scaled-50-wrap-1200x628, .scaled-50-wrap-600x600, .scaled-50-wrap-1200x1200, .scaled-50-wrap-1200x300 {
+  overflow: hidden;
+}

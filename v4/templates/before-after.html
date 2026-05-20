@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>Before After Funnel Ad</title>
+<link rel="stylesheet" href="../shared.css">
+<style>
+  body { display: flex; align-items: center; justify-content: center; min-height: 100vh; background: #000; }
+</style>
+</head><body>
+<script src="../data.js?v=5"></script>
+<script>
+(function() {
+  const q = new URLSearchParams(location.search);
+  const headshot = q.get('headshot') || HEADSHOTS[3].f;
+  const ratio = q.get('ratio') || '1.91:1';
+  const vIdx = parseInt(q.get('v') || 0) % BEFORE_AFTER_VARIANTS.length;
+  const variant = BEFORE_AFTER_VARIANTS[vIdx];
+
+  const ratioDims = {
+    '1.91:1':    { c: 'ad-1200x628' },
+    '1:1':       { c: 'ad-600x600' },
+    '4:5':       { c: 'ad-960x1200' },
+    '9:16':      { c: 'ad-1080x1920' },
+    '1200x1200': { c: 'ad-1200x1200' }
+  };
+  const dim = ratioDims[ratio] || ratioDims['1.91:1'];
+
+  // Big yellow curved arrow SVG — points from Before panel up over to After panel
+  const curvedArrow = (w, h, viewBox) => `
+    <svg width="${w}" height="${h}" viewBox="${viewBox}" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="arrow-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#FBBF24"/>
+          <stop offset="100%" stop-color="#FCD34D"/>
+        </linearGradient>
+        <filter id="arrow-glow" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="3"/>
+        </filter>
+      </defs>
+      <!-- The curved arrow path: starts bottom-left, arcs up + right, ends top-right with arrowhead -->
+      <path d="M 14 84 Q 50 4, 120 14"
+            fill="none" stroke="url(#arrow-grad)" stroke-width="9" stroke-linecap="round"
+            filter="url(#arrow-glow)" opacity="0.55"/>
+      <path d="M 14 84 Q 50 4, 120 14"
+            fill="none" stroke="url(#arrow-grad)" stroke-width="6" stroke-linecap="round"/>
+      <!-- Arrowhead -->
+      <path d="M 120 14 L 104 4 L 110 22 Z" fill="url(#arrow-grad)" filter="url(#arrow-glow)" opacity="0.7"/>
+      <path d="M 120 14 L 104 4 L 110 22 Z" fill="url(#arrow-grad)"/>
+    </svg>
+  `;
+
+  const panels = `
+    <div style="position:relative; display:grid; grid-template-columns:1fr 1fr; gap:32px;">
+      <div class="stat-panel stat-panel--before">
+        <div class="stat-panel__label">${variant.beforeLbl}</div>
+        <div class="stat-panel__value" style="font-size:72px;">${variant.before}<span style="font-size:36px; color:rgba(200,208,232,0.45);">${variant.unit}</span></div>
+        <div class="stat-panel__sub">${variant.beforeSub}</div>
+      </div>
+      <div class="stat-panel stat-panel--after">
+        <div class="stat-panel__label">${variant.afterLbl}</div>
+        <div class="stat-panel__value" style="font-size:72px;">${variant.after}<span style="font-size:36px; color:rgba(167,139,250,0.65);">${variant.unit}</span></div>
+        <div class="stat-panel__sub">${variant.afterSub}</div>
+      </div>
+      <div class="curved-arrow" style="left:50%; top:-12px; transform:translateX(-50%);">
+        ${curvedArrow(140, 100, '0 0 140 100')}
+      </div>
+    </div>`;
+
+  let html;
+  if (ratio === '1.91:1') {
+    html = `
+      <div class="ad ${dim.c}" data-ratio="${ratio}">
+        <div class="split-h">
+          <div class="panel">
+            <div class="brand-strip" style="position:absolute; top:40px; left:48px;">
+              <div class="logo-mark"></div>
+              <span class="brand-name">Atomic Funnels</span>
+              <span class="brand-divider"></span>
+              <span class="service-tag">Funnel Rebuild</span>
+            </div>
+            <div style="position:absolute; left:48px; right:32px; top:50%; transform:translateY(-50%);">
+              <span class="eyebrow" style="font-size:22px;">${variant.eyebrow}</span>
+              <div style="margin-top:18px;">${panels}</div>
+              <span class="accent-rule" style="margin-top:28px;"></span>
+            </div>
+            <div style="position:absolute; bottom:38px; left:48px; right:32px;">
+              <div class="tagline" style="font-size:30px;">${variant.tagline}</div>
+            </div>
+          </div>
+          <div class="photo">
+            <img class="headshot" src="../headshots/${headshot}" alt="" style="object-position: 50% 8%;">
+          </div>
+        </div>
+        <div class="rail-v" style="left:50%; transform:translateX(-1px);"></div>
+        <div class="disclaimer" style="bottom:12px; left:48px; font-size:11px;">Individual results vary. ${variant.caseLine}</div>
+        <div class="grain"></div>
+      </div>`;
+  } else if (ratio === '1:1' || ratio === '1200x1200') {
+    // 1:1 NEW LAYOUT: photo top 38% + panel bottom 62% with stat panels + arrow
+    const isLg = ratio === '1200x1200';
+    const pad = isLg ? '48px' : '28px';
+    const valSz = isLg ? '108px' : '58px';
+    const lblSz = isLg ? '18px' : '15px';
+    const ebSz = isLg ? '22px' : '17px';
+    const tagSz = isLg ? '34px' : '24px';
+    const arrowW = isLg ? 180 : 90;
+    const arrowH = isLg ? 130 : 64;
+    const panelsSm = `
+      <div style="position:relative; display:grid; grid-template-columns:1fr 1fr; gap:${isLg?'40':'20'}px;">
+        <div class="stat-panel stat-panel--before" style="padding:${isLg?'28':'16'}px;">
+          <div class="stat-panel__label" style="font-size:${lblSz};">${variant.beforeLbl}</div>
+          <div class="stat-panel__value" style="font-size:${valSz};">${variant.before}<span style="font-size:${isLg?'52':'28'}px; color:rgba(200,208,232,0.45);">${variant.unit}</span></div>
+          <div class="stat-panel__sub" style="font-size:${lblSz};">${variant.beforeSub}</div>
+        </div>
+        <div class="stat-panel stat-panel--after" style="padding:${isLg?'28':'16'}px;">
+          <div class="stat-panel__label" style="font-size:${lblSz};">${variant.afterLbl}</div>
+          <div class="stat-panel__value" style="font-size:${valSz};">${variant.after}<span style="font-size:${isLg?'52':'28'}px; color:rgba(167,139,250,0.65);">${variant.unit}</span></div>
+          <div class="stat-panel__sub" style="font-size:${lblSz};">${variant.afterSub}</div>
+        </div>
+        <div class="curved-arrow" style="left:50%; top:${isLg?'-14':'-6'}px; transform:translateX(-50%);">
+          ${curvedArrow(arrowW, arrowH, '0 0 140 100')}
+        </div>
+      </div>`;
+    html = `
+      <div class="ad ${dim.c}" data-ratio="${ratio}">
+        <div class="split-v skew-bottom">
+          <div class="photo">
+            <img class="headshot" src="../headshots/${headshot}" alt="" style="object-position: center 8%;">
+            <div class="brand-strip" style="position:absolute; z-index:10; top:${isLg?'36':'20'}px; left:${pad};">
+              <div class="logo-mark"></div>
+              <span class="brand-name" style="font-size:${isLg?'22':'14'}px;">Atomic Funnels</span>
+              <span class="brand-divider"></span>
+              <span class="service-tag" style="font-size:${isLg?'15':'11'}px;">Funnel Rebuild</span>
+            </div>
+          </div>
+          <div class="panel" style="padding:0;">
+            <div style="position:absolute; left:${pad}; right:${pad}; top:50%; transform:translateY(-50%); display:flex; flex-direction:column; gap:${isLg?'18':'12'}px;">
+              <span class="eyebrow" style="font-size:${ebSz};">${variant.eyebrow}</span>
+              ${panelsSm}
+              <span class="accent-rule" style="margin-top:${isLg?'4':'0'}px; width:${isLg?'88':'48'}px;"></span>
+              <div class="tagline" style="font-size:${tagSz};">${variant.tagline}</div>
+            </div>
+          </div>
+        </div>
+        <div class="rail-h" style="top:58.33%; transform:translateY(-1px);"></div>
+        <div class="disclaimer" style="bottom:${isLg?'14':'8'}px; left:${pad}; font-size:${isLg?'14':'10'}px;">Individual results vary.</div>
+        <div class="grain"></div>
+      </div>`;
+  } else if (ratio === '4:5') {
+    const padding = '48px';
+    const valueSize = '80px';
+    const panelsSm = `
+      <div style="position:relative; display:grid; grid-template-columns:1fr 1fr; gap:40px;">
+        <div class="stat-panel stat-panel--before" style="padding:24px;">
+          <div class="stat-panel__label" style="font-size:20px;">${variant.beforeLbl}</div>
+          <div class="stat-panel__value" style="font-size:${valueSize};">${variant.before}<span style="font-size:40px; color:rgba(200,208,232,0.45);">${variant.unit}</span></div>
+          <div class="stat-panel__sub" style="font-size:20px;">${variant.beforeSub}</div>
+        </div>
+        <div class="stat-panel stat-panel--after" style="padding:24px;">
+          <div class="stat-panel__label" style="font-size:20px;">${variant.afterLbl}</div>
+          <div class="stat-panel__value" style="font-size:${valueSize};">${variant.after}<span style="font-size:40px; color:rgba(167,139,250,0.65);">${variant.unit}</span></div>
+          <div class="stat-panel__sub" style="font-size:20px;">${variant.afterSub}</div>
+        </div>
+        <div class="curved-arrow" style="left:50%; top:-12px; transform:translateX(-50%);">
+          ${curvedArrow(140, 100, '0 0 140 100')}
+        </div>
+      </div>`;
+    html = `
+      <div class="ad ${dim.c}" data-ratio="${ratio}">
+        <div class="split-v skew-top">
+          <div class="panel">
+            <div class="brand-strip" style="position:absolute; top:40px; left:${padding};">
+              <div class="logo-mark"></div>
+              <span class="brand-name">Atomic Funnels</span>
+              <span class="brand-divider"></span>
+              <span class="service-tag">Funnel Rebuild</span>
+            </div>
+            <div style="position:absolute; left:${padding}; right:${padding}; top:54%; transform:translateY(-50%);">
+              <span class="eyebrow" style="font-size:26px;">${variant.eyebrow}</span>
+              <div style="margin-top:18px;">${panelsSm}</div>
+              <span class="accent-rule" style="margin-top:22px;"></span>
+              <div class="tagline" style="margin-top:18px; font-size:36px;">${variant.tagline}</div>
+            </div>
+          </div>
+          <div class="photo">
+            <img class="headshot" src="../headshots/${headshot}" alt="" style="object-position: center 8%;">
+          </div>
+        </div>
+        <div class="rail-h" style="top:41.67%; transform:translateY(-1px);"></div>
+        <div class="disclaimer" style="bottom:12px; left:${padding}; font-size:11px;">Individual results vary.</div>
+        <div class="grain"></div>
+      </div>`;
+  } else if (ratio === '9:16') {
+    html = `
+      <div class="ad ${dim.c}" data-ratio="${ratio}">
+        <div class="split-v skew-bottom">
+          <div class="photo">
+            <img class="headshot" src="../headshots/${headshot}" alt="" style="object-position: center 6%;">
+            <div class="brand-strip" style="position:absolute; z-index:10; top:60px; left:60px;">
+              <div class="logo-mark"></div>
+              <span class="brand-name">Atomic Funnels</span>
+              <span class="brand-divider"></span>
+              <span class="service-tag">Funnel Rebuild</span>
+            </div>
+          </div>
+          <div class="panel" style="padding:0;">
+            <div style="position:absolute; left:60px; right:60px; top:50%; transform:translateY(-50%);">
+              <span class="eyebrow" style="font-size:20px;">${variant.eyebrow}</span>
+              <div style="margin-top:30px; position:relative; display:grid; grid-template-columns:1fr 1fr; gap:48px;">
+                <div class="stat-panel stat-panel--before">
+                  <div class="stat-panel__label" style="font-size:18px;">${variant.beforeLbl}</div>
+                  <div class="stat-panel__value" style="font-size:128px;">${variant.before}<span style="font-size:60px; color:rgba(200,208,232,0.45);">${variant.unit}</span></div>
+                  <div class="stat-panel__sub" style="font-size:18px;">${variant.beforeSub}</div>
+                </div>
+                <div class="stat-panel stat-panel--after">
+                  <div class="stat-panel__label" style="font-size:18px;">${variant.afterLbl}</div>
+                  <div class="stat-panel__value" style="font-size:128px;">${variant.after}<span style="font-size:60px; color:rgba(167,139,250,0.65);">${variant.unit}</span></div>
+                  <div class="stat-panel__sub" style="font-size:18px;">${variant.afterSub}</div>
+                </div>
+                <div class="curved-arrow" style="left:50%; top:-30px; transform:translateX(-50%);">
+                  ${curvedArrow(220, 160, '0 0 140 100')}
+                </div>
+              </div>
+              <span class="accent-rule" style="margin-top:48px; width:88px; height:4px;"></span>
+              <div class="tagline" style="margin-top:28px; font-size:32px;">${variant.tagline}</div>
+            </div>
+          </div>
+        </div>
+        <div class="rail-h" style="top:58.33%; transform:translateY(-1px);"></div>
+        <div class="disclaimer" style="bottom:170px; left:60px; font-size:16px;">Individual results vary.</div>
+        <div class="grain"></div>
+      </div>`;
+  }
+  document.body.innerHTML = html;
+})();
+</script>
+</body></html>

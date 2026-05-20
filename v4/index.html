@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>Atomic Funnels — Google Ads Split-Test Library (v4)</title>
+<style>
+  body {
+    margin: 0; background: #0a0820; color: #f4f4f0;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    padding: 0 0 80px;
+  }
+  .header {
+    padding: 40px 48px 32px;
+    background: linear-gradient(180deg, #050418 0%, #0a0820 100%);
+    border-bottom: 1px solid rgba(34,211,238,0.20);
+  }
+  h1 { font-size: 28px; font-weight: 900; letter-spacing: -0.02em; }
+  h1 .accent { color: #22d3ee; }
+  .lede {
+    margin-top: 10px;
+    color: rgba(244,244,240,0.70);
+    max-width: 920px;
+    line-height: 1.55;
+    font-size: 15px;
+  }
+  .stats-strip {
+    display: flex; gap: 32px; margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(34,211,238,0.18);
+    flex-wrap: wrap;
+  }
+  .stat { display: flex; flex-direction: column; gap: 2px; }
+  .stat .num { font-size: 22px; font-weight: 900; color: #22d3ee; letter-spacing: -0.02em; }
+  .stat .lbl { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.55); }
+
+  /* Filter bar */
+  .filters {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(5,4,24,0.92);
+    backdrop-filter: blur(12px);
+    padding: 16px 48px;
+    border-bottom: 1px solid rgba(34,211,238,0.20);
+    display: flex; gap: 18px; flex-wrap: wrap; align-items: center;
+  }
+  .filter-group { display: flex; gap: 6px; align-items: center; }
+  .filter-group label { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.55); font-weight: 700; }
+  .filter-group select {
+    background: #0f0c28; color: #f4f4f0;
+    border: 1px solid rgba(34,211,238,0.35);
+    border-radius: 4px; padding: 6px 10px;
+    font-family: inherit; font-size: 13px; font-weight: 600;
+  }
+  #variant-count { margin-left: auto; font-size: 13px; color: #22d3ee; font-weight: 700; }
+
+  .archetype-section { padding: 32px 48px 24px; }
+  .archetype-section h2 { font-size: 18px; font-weight: 800; color: #22d3ee; text-transform: uppercase; letter-spacing: 0.06em; }
+  .archetype-section .desc { font-size: 13px; color: rgba(255,255,255,0.55); margin: 4px 0 20px; max-width: 720px; }
+
+  /* Grid of ad previews */
+  .ad-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 18px;
+  }
+  .ad-card {
+    background: #0f0c28;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .ad-card:hover { border-color: #22d3ee; transform: translateY(-2px); }
+  .frame {
+    background: #000;
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+  }
+  .frame iframe { border: 0; display: block; transform-origin: top left; }
+  .frame-191 { aspect-ratio: 1200/628; }
+  .frame-11 { aspect-ratio: 1; }
+  .frame-45 { aspect-ratio: 960/1200; }
+  .frame-916 { aspect-ratio: 1080/1920; }
+  .frame-1200sq { aspect-ratio: 1; }
+  .frame-41 { aspect-ratio: 4/1; }
+  .meta {
+    padding: 10px 14px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 11px;
+  }
+  .meta .name { color: rgba(255,255,255,0.85); font-weight: 700; }
+  .meta .open {
+    color: #22d3ee; text-decoration: none;
+    border: 1px solid rgba(34,211,238,0.55);
+    border-radius: 4px; padding: 3px 8px;
+    font-size: 10px; letter-spacing: 0.10em; text-transform: uppercase; font-weight: 700;
+  }
+  .meta .open:hover { background: #22d3ee; color: #050418; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Atomic Funnels — Google Ads Split-Test Library <span class="accent">(v4)</span></h1>
+  <div class="lede">
+    Brand-aligned (purple→cyan gradient matching atomicfunnels.com) · outcome-focused (qualify leads · automate lead-gen · automate course sales · high-ticket specialists) · qualifier-loaded (Top 1% · globally ranked · 320/320 5-star · 2CCX winner). All compliance-safe (no fake CTAs, no fake UI). Split-test across <b>24 headshot variants × 7 archetypes × 4 ratios = 672 ad slots</b>.
+  </div>
+  <div class="stats-strip">
+    <div class="stat"><div class="num">24</div><div class="lbl">Headshot variants</div></div>
+    <div class="stat"><div class="num">5</div><div class="lbl">Archetypes</div></div>
+    <div class="stat"><div class="num">4</div><div class="lbl">Image ratios</div></div>
+    <div class="stat"><div class="num">480</div><div class="lbl">Ad slot capacity</div></div>
+    <div class="stat"><div class="num">5</div><div class="lbl">Real case studies</div></div>
+    <div class="stat"><div class="num">8</div><div class="lbl">Proof numbers</div></div>
+    <div class="stat"><div class="num">12</div><div class="lbl">Headline variants</div></div>
+    <div class="stat"><div class="num">10</div><div class="lbl">UGC captions</div></div>
+  </div>
+</div>
+
+<div class="filters">
+  <div class="filter-group">
+    <label for="ratio-filter">Ratio</label>
+    <select id="ratio-filter">
+      <option value="1.91:1">1.91:1 (1200×628)</option>
+      <option value="1:1">1:1 square (600×600)</option>
+      <option value="4:5">4:5 portrait (960×1200)</option>
+      <option value="9:16">9:16 vertical (1080×1920)</option>
+    </select>
+  </div>
+  <div class="filter-group">
+    <label for="headshot-mode">Headshots</label>
+    <select id="headshot-mode">
+      <option value="all">All 24</option>
+      <option value="6">First 6</option>
+      <option value="12">First 12</option>
+      <option value="formal">Formal only (suit/stage)</option>
+      <option value="casual">Casual only (sweater/hoodie)</option>
+    </select>
+  </div>
+  <div class="filter-group">
+    <label for="archetype-filter">Archetype</label>
+    <select id="archetype-filter">
+      <option value="all">All archetypes</option>
+      <option value="founder-authority">Founder Authority</option>
+      <option value="award-showcase">Award Showcase (2CCX)</option>
+      <option value="result-card">Client Result</option>
+      <option value="reputation-defense">Reputation Defense</option>
+      <option value="before-after">Before/After</option>
+      <option value="lead-magnet">Strategy Session</option>
+      <option value="ugc-caption">UGC Caption</option>
+    </select>
+  </div>
+  <button id="download-all" class="dl-btn-bulk" onclick="downloadAllAds()">↓ Download All as ZIP</button>
+  <div id="variant-count">— variants rendered</div>
+</div>
+
+<div id="archetypes"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/html2canvas-pro@1.5.8/dist/html2canvas-pro.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="data.js"></script>
+<script>
+const ARCHETYPES = [
+  {
+    id: 'founder-authority',
+    name: 'Founder Authority',
+    desc: 'Face + big proof number (Top 1%, 320/320 reviews, 2CCX winner) + outcome tagline. Brand-aligned purple→cyan gradient. Default high-ticket workhorse.',
+    paramFn: (h, r, idx) => ({
+      headshot: h.f,
+      ratio: r,
+      num: idx % 8,
+      tag: idx % 8,
+      svc: idx % 6
+    })
+  },
+  {
+    id: 'award-showcase',
+    name: 'Award Hero Copy',
+    desc: 'Award-anchored headline ("$10M through a single funnel" · "#1 Rated of 18M+ accounts"). 2CCX / 2CC / Top-1 credibility messaging — copy-led, no plaque imagery.',
+    paramFn: (h, r, idx) => ({
+      headshot: h.f,
+      ratio: r,
+      award: ['2CCX','2CC','TOP1'][idx % 3],
+      tag: idx % 8
+    })
+  },
+  {
+    id: 'result-card',
+    name: 'Client Result Card',
+    desc: 'Face + specific outcome (#1 rated of 18M+ accounts · 82 calls in 2hrs · $55K/sale automated). Focus on outcomes (automate lead-gen, qualify leads, automate course sales).',
+    paramFn: (h, r, idx) => ({
+      headshot: h.f,
+      ratio: r,
+      cs: idx % 3
+    })
+  },
+  {
+    id: 'reputation-defense',
+    name: 'Reputation Defense',
+    desc: 'Hormozi + Cole Gordon tactic. Pre-empts skepticism with mid-sentence captions ("BUT IF YOU READ THE REVIEWS ONLINE…"). Buys bottom-funnel skeptics already evaluating you.',
+    paramFn: (h, r, idx) => ({
+      headshot: h.f,
+      ratio: r,
+      cap: idx % 6,
+      proof: idx % 8,
+      off: idx % 6
+    })
+  },
+  {
+    id: 'before-after',
+    name: 'Before / After Funnel',
+    desc: 'Funnel rebuild outcomes — conversion rate, opt-in rate, show-up rate, VSL retention, close rate, calls booked. Yellow arrow showing transformation. 6 varied outcome variants.',
+    paramFn: (h, r, idx) => ({
+      headshot: h.f,
+      ratio: r,
+      v: idx % 6
+    })
+  },
+  {
+    id: 'lead-magnet',
+    name: 'Strategy Session',
+    desc: 'Free High-Ticket Funnel Strategy Session. Application-gated 30-min call with the 2CCX team — stronger high-ticket front-end than an ebook download.',
+    paramFn: (h, r, idx) => ({
+      headshot: h.f,
+      ratio: r,
+      v: idx % 3
+    })
+  },
+  {
+    id: 'ugc-caption',
+    name: 'UGC Caption (Vertical)',
+    desc: 'Pure Hormozi formula. Mid-sentence caption block on tight face crop. Native-organic look. Native vertical (9:16) outperforms repurposed horizontal by 35-50% on Shorts.',
+    paramFn: (h, r, idx) => ({
+      headshot: h.f,
+      ratio: r,
+      v: idx % 10
+    })
+  }
+];
+
+const FRAME_CLASS = {
+  '1.91:1': 'frame-191',
+  '1:1': 'frame-11',
+  '4:5': 'frame-45',
+  '9:16': 'frame-916',
+  '1200x1200': 'frame-1200sq',
+  '4:1': 'frame-41'
+};
+const NATIVE_DIMS = {
+  '1.91:1': [1200, 628],
+  '1:1': [600, 600],
+  '4:5': [960, 1200],
+  '9:16': [1080, 1920],
+  '1200x1200': [1200, 1200],
+  '4:1': [1200, 300]
+};
+
+function chooseHeadshots(mode) {
+  if (mode === 'all') return HEADSHOTS;
+  if (mode === '6') return HEADSHOTS.slice(0, 6);
+  if (mode === '12') return HEADSHOTS.slice(0, 12);
+  if (mode === 'formal') {
+    const vibes = ['formal_stage', 'studio_suit', 'studio_suit_2', 'modern_apt', 'window_office'];
+    return HEADSHOTS.filter(h => vibes.includes(h.vibe));
+  }
+  if (mode === 'casual') {
+    const vibes = ['outdoor_park', 'casual_hoodie', 'leather_jacket', 'minimal_window', 'window_seated', 'hotel_lifestyle', 'hotel_hallway', 'ornate_hall'];
+    return HEADSHOTS.filter(h => vibes.includes(h.vibe));
+  }
+  return HEADSHOTS;
+}
+
+function buildUrl(archetype, params) {
+  const usp = new URLSearchParams(params);
+  return `templates/${archetype.id}.html?${usp.toString()}`;
+}
+
+function render() {
+  const ratio = document.getElementById('ratio-filter').value;
+  const mode = document.getElementById('headshot-mode').value;
+  const archetypeFilter = document.getElementById('archetype-filter').value;
+  const headshots = chooseHeadshots(mode);
+  const visibleArchetypes = archetypeFilter === 'all'
+    ? ARCHETYPES
+    : ARCHETYPES.filter(a => a.id === archetypeFilter);
+
+  const container = document.getElementById('archetypes');
+  container.innerHTML = '';
+  let total = 0;
+
+  visibleArchetypes.forEach(arch => {
+    const section = document.createElement('section');
+    section.className = 'archetype-section';
+    section.innerHTML = `
+      <h2>${arch.name}</h2>
+      <div class="desc">${arch.desc}</div>
+      <div class="ad-grid"></div>
+    `;
+    const grid = section.querySelector('.ad-grid');
+
+    headshots.forEach((h, idx) => {
+      const params = arch.paramFn(h, ratio, idx);
+      const url = buildUrl(arch, params);
+      const frameClass = FRAME_CLASS[ratio];
+      const [w, hh] = NATIVE_DIMS[ratio];
+
+      const card = document.createElement('div');
+      card.className = 'ad-card';
+      card.dataset.archetype = arch.id;
+      card.dataset.ratio = ratio;
+      card.dataset.headshot = h.f;
+      card.dataset.idx = idx;
+      // Use iframe with native dims + CSS transform to scale down to card width
+      card.innerHTML = `
+        <div class="frame ${frameClass}">
+          <iframe src="${url}" width="${w}" height="${hh}" style="width:${w}px; height:${hh}px;"></iframe>
+        </div>
+        <div class="meta">
+          <span class="name">${arch.name} · ${h.f.substring(0,8)}…</span>
+          <span style="display:flex; gap:6px;">
+            <button class="dl-btn" onclick="downloadOneAd(this)">↓ JPEG</button>
+            <a class="open" href="${url}" target="_blank">OPEN ${ratio}</a>
+          </span>
+        </div>
+      `;
+      grid.appendChild(card);
+      total++;
+    });
+
+    container.appendChild(section);
+  });
+
+  // Now compute and apply iframe scale to fit cards
+  requestAnimationFrame(() => {
+    document.querySelectorAll('.frame iframe').forEach(iframe => {
+      const frame = iframe.parentElement;
+      const cardW = frame.clientWidth;
+      const nativeW = iframe.offsetWidth;
+      const scale = cardW / nativeW;
+      iframe.style.transform = `scale(${scale})`;
+    });
+  });
+
+  document.getElementById('variant-count').textContent = `${total} variants rendered`;
+}
+
+document.getElementById('ratio-filter').addEventListener('change', render);
+document.getElementById('headshot-mode').addEventListener('change', render);
+document.getElementById('archetype-filter').addEventListener('change', render);
+// Default: first 6 headshots × all archetypes × 1.91:1 ratio
+document.getElementById('headshot-mode').value = '6';
+render();
+
+window.addEventListener('resize', () => {
+  document.querySelectorAll('.frame iframe').forEach(iframe => {
+    const frame = iframe.parentElement;
+    const cardW = frame.clientWidth;
+    const nativeW = iframe.offsetWidth;
+    const scale = cardW / nativeW;
+    iframe.style.transform = `scale(${scale})`;
+  });
+});
+</script>
+<script src="download.js"></script>
+</body></html>
